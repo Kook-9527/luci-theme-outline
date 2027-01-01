@@ -144,17 +144,21 @@ test("production assets stay within raw-transfer budgets", () => {
   assert.ok(login + font + logo <= 60_000, "login assets exceed 60 KB");
 });
 
-
 test("QuickStart dark-mode monochrome icons keep scoped contrast fixes", () => {
-  const source = readFileSync(resolve(import.meta.dirname, "../src/media/_istoreos.css"), "utf8");
+  const source = readFileSync(
+    resolve(import.meta.dirname, "../src/media/_istoreos.css"),
+    "utf8",
+  );
   const css = read("outline/main.css");
-  const start = source.indexOf("/* iStoreOS QuickStart: readable monochrome icons");
+  const start = source.indexOf(
+    "/* iStoreOS QuickStart: readable monochrome icons",
+  );
   assert.ok(start > 0);
-  const patch = source.slice(start);
-  assert.ok(patch.includes("html[data-darkmode=true] #maincontent > #app svg"));
-  assert.ok(patch.includes('svg:not(:has('));
-  assert.ok(patch.includes('[fill="#3a3a3a" i]'));
-  assert.ok(patch.includes('[fill="#2c2c2c" i]'));
-  assert.ok(patch.includes('fill:var(--nav-text,var(--foreground))!important'));
+  const patch = source.slice(start).replace(/\s+/g, "").replace(/["\']/g, "");
+  assert.ok(patch.includes("html[data-darkmode=true]#maincontent>#appsvg"));
+  assert.ok(patch.includes("svg:not(:has("));
+  assert.ok(patch.includes("[fill=#3a3a3ai]"));
+  assert.ok(patch.includes("[fill=#2c2c2ci]"));
+  assert.ok(patch.includes("fill:var(--nav-text,var(--foreground))!important"));
   assert.ok(css.includes("#3a3a3a") && css.includes("#2c2c2c"));
 });
