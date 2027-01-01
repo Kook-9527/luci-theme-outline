@@ -1,0 +1,110 @@
+/* iStoreOS compatibility: mobile LuCI tab rows wrap instead of scrolling. */
+@media not all and (width>=48rem) {
+  #maincontent :is(.cbi-tabmenu, .tabs) {
+    flex-wrap: wrap;
+    overflow: visible;
+    max-width: 100%;
+    min-width: 0;
+    row-gap: calc(var(--spacing) * 1);
+  }
+  #maincontent :is(.cbi-tabmenu, .tabs) > li {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #maincontent :is(.cbi-tabmenu, .tabs) > li > a {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    height: auto;
+    min-height: calc(var(--spacing) * 9);
+  }
+}
+
+/* iStoreOS compatibility: QuickStart home spacing */
+/* Only the QuickStart home component: leave the navigation and other views intact. */
+@media not all and (width>=48rem) {
+  html[data-nav="navbar"]
+    #maincontent:has(> #app .page-container[data-v-1f2aa331]),
+  html[data-nav="sidebar"]
+    #maincontent:has(> #app .page-container[data-v-1f2aa331]) {
+    padding-top: 64px;
+  }
+  html[data-nav-style="bar"]
+    #maincontent:has(> #app .page-container[data-v-1f2aa331]) {
+    padding-top: 60px;
+  }
+}
+@media (width>=48rem) {
+  html[data-nav-style="pills"]
+    #maincontent:has(> #app .page-container[data-v-1f2aa331]) {
+    padding-top: 72px;
+  }
+  html[data-nav-style="bar"]
+    #maincontent:has(> #app .page-container[data-v-1f2aa331]) {
+    padding-top: calc(var(--bar-h) + 16px);
+  }
+}
+#maincontent
+  > #app
+  .page-container[data-v-1f2aa331]
+  > div:first-child:has(.model_btn) {
+  height: auto !important;
+  min-height: 26px;
+  align-items: center !important;
+  margin-bottom: 4px;
+}
+#maincontent
+  > #app
+  .page-container[data-v-1f2aa331]
+  > div:first-child:has(.model_btn)
+  > div {
+  gap: 8px;
+}
+#maincontent
+  > #app
+  .page-container[data-v-1f2aa331]
+  > div:first-child:has(.model_btn)
+  a[href="https://www.istoreos.com/"] {
+  color: var(--muted-foreground) !important;
+  font-size: var(--text-xs);
+  line-height: 1.5 !important;
+  text-decoration: none !important;
+}
+#maincontent
+  > #app
+  .page-container[data-v-1f2aa331]
+  > div:first-child:has(.model_btn)
+  a[href="https://www.istoreos.com/"]:hover {
+  color: var(--foreground) !important;
+  text-decoration: underline !important;
+}
+#maincontent
+  > #app
+  .page-container[data-v-1f2aa331]
+  > div:first-child:has(.model_btn)
+  .model_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 0;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+}
+#maincontent
+  > #app
+  .page-container[data-v-1f2aa331]
+  > div:first-child:has(.model_btn)
+  .model_btn:hover {
+  background: var(--hover);
+  color: var(--foreground);
+}
+#maincontent
+  > #app
+  .page-container[data-v-1f2aa331]
+  > div:first-child:has(.model_btn)
+  + div[style*="margin-top"] {
+  margin-top: 4px !important;
+}

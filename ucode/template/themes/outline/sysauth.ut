@@ -59,8 +59,8 @@
 					    being managed, "Redirecting" (from the site root), "Loading
 					    view…" (signed in), cross-faded (login.css). -#}
 					<p class="auth-sub" role="status">
-						<span data-status="form">Log in to manage {{ version.distname }} {{ version.distversion }}.</span>
-						<span class="auth-shimmer" data-status="redirecting">Redirecting</span>
+						<span data-status="form">{{ entityencode(sprintf(_('Log in to manage %s %s.'), version.distname, version.distversion)) }}</span>
+						<span class="auth-shimmer" data-status="redirecting">{{ _("Redirecting") }}</span>
 						<span class="auth-shimmer" data-status="connected">{{ _('Loading view…') }}</span>
 					</p>
 				</div>
@@ -98,10 +98,10 @@
 					    once something is typed, cross-faded. -#}
 					<p class="auth-note">
 						{% if (pw_unset): %}
-						<span>No password is set yet: continue, then set one under System › Administration.</span>
+						<span>{{ _("No password is set yet: continue, then set one under System › Administration.") }}</span>
 						{% else %}
-						<span class="auth-note-empty">Use the password of the router's root account.</span>
-						<span class="auth-note-value">You'll stay signed in until you log out.</span>
+						<span class="auth-note-empty">{{ _("Use the password of the router's root account.") }}</span>
+						<span class="auth-note-value">{{ _("You'll stay signed in until you log out.") }}</span>
 						{% endif %}
 					</p>
 				</div></div>
@@ -117,7 +117,7 @@
 		<ul class="login-footer-links">
 			<li><a href="https://openwrt.org/" target="_blank" rel="noreferrer">{{ version.distname }}</a></li>
 			<li><a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">LuCI</a></li>
-			<li><a href="https://github.com/tickcount/luci-theme-outline" target="_blank" rel="noreferrer">Outline Theme</a></li>
+			<li><a href="https://github.com/tickcount/luci-theme-outline" target="_blank" rel="noreferrer">{{ _("Outline Theme") }}</a></li>
 			<li><a href="https://aemeath.eu/" target="_blank" rel="noreferrer">aemeath.eu</a></li>
 		</ul>
 	</footer>

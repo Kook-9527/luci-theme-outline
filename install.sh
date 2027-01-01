@@ -2,7 +2,7 @@
 # shellcheck shell=dash
 # Install, update or remove luci-theme-outline on an OpenWrt router.
 #
-#   wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh
+#   wget -qO- https://raw.githubusercontent.com/Kook-9527/luci-theme-outline/master/install.sh | sh
 #
 # Options (after `sh -s --` when piped):
 #   --version vX.Y.Z   install that release instead of the latest
@@ -16,7 +16,7 @@
 
 set -e
 
-REPO="${OUTLINE_REPO:-tickcount/luci-theme-outline}"
+REPO="${OUTLINE_REPO:-Kook-9527/luci-theme-outline}"
 PKG=luci-theme-outline
 MEDIA=/luci-static/outline
 DEPS="luci-base rpcd-mod-ucode ucode-mod-fs ucode-mod-uci uclient-fetch jsonfilter"

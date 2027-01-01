@@ -1,0 +1,461 @@
+# Simplified Chinese translations added by the Kook fork.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%s is %s; the limit is %s."
+msgstr "%s 为 %s；上限为 %s。"
+
+msgid "%s theme copied"
+msgstr "已复制%s主题"
+
+msgid "%s theme imported"
+msgstr "已导入%s主题"
+
+msgid "A CSS font-family list. The font must be installed on the device viewing LuCI; otherwise Geist is used."
+msgstr "CSS 字体系列列表。字体须已安装在访问 LuCI 的设备上，否则使用 Geist。"
+
+msgid "Accent"
+msgstr "强调色"
+
+msgid "Adjust the base size used for code, logs and config editors"
+msgstr "调整代码、日志和配置编辑器的基础字号"
+
+msgid "Adjust the base size used for pages"
+msgstr "调整页面的基础字号"
+
+msgid "Adjust the base size used for the LuCI interface"
+msgstr "调整 LuCI 界面的基础字号"
+
+msgid "Advanced"
+msgstr "高级"
+
+msgid "Another operation is still running."
+msgstr "另一个操作正在运行。"
+
+msgid "App icon"
+msgstr "应用图标"
+
+msgid "Automatic updates"
+msgstr "自动更新"
+
+msgid "Automatic updates could not be changed: %s"
+msgstr "无法更改自动更新：%s"
+
+msgid "Backdrop"
+msgstr "背景图片"
+
+msgid "Background"
+msgstr "背景色"
+
+msgid "Bar"
+msgstr "导航栏"
+
+msgid "Behind the whole window, blurred under the page colour"
+msgstr "在整个窗口后方显示，并在页面背景色下方模糊处理"
+
+msgid "Black"
+msgstr "黑色"
+
+msgid "Blue"
+msgstr "蓝色"
+
+msgid "Blur"
+msgstr "模糊"
+
+msgid "Brand"
+msgstr "品牌"
+
+msgid "Center"
+msgstr "居中"
+
+msgid "Check"
+msgstr "检查"
+
+msgid "Check for new releases on a schedule and install them"
+msgstr "定时检查新版本并自动安装"
+
+msgid "Check for updates"
+msgstr "检查更新"
+
+msgid "Checking for updates failed."
+msgstr "检查更新失败。"
+
+msgid "Checking…"
+msgstr "检查中…"
+
+msgid "Checks every %s at %s"
+msgstr "每%s的 %s 检查"
+
+msgid "Checks every day at %s"
+msgstr "每天 %s 检查"
+
+msgid "Checks on day %d of every month at %s"
+msgstr "每月 %d 日 %s 检查"
+
+msgid "Choose a theme, colors, and font for each"
+msgstr "分别选择主题、颜色和字体"
+
+msgid "Code font"
+msgstr "代码字体"
+
+msgid "Code font size"
+msgstr "代码字号"
+
+msgid "Color"
+msgstr "颜色"
+
+msgid "Content font"
+msgstr "内容字体"
+
+msgid "Content font size"
+msgstr "内容字号"
+
+msgid "Content width"
+msgstr "内容宽度"
+
+msgid "Contrast"
+msgstr "对比度"
+
+msgid "Copy %s theme"
+msgstr "复制%s主题"
+
+msgid "Could not copy to the clipboard"
+msgstr "无法复制到剪贴板"
+
+msgid "Could not upload %s: %s"
+msgstr "无法上传 %s：%s"
+
+msgid "Couldn’t import %s theme"
+msgstr "无法导入%s主题"
+
+msgid "Daily"
+msgstr "每天"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Dark Mode"
+msgstr "深色模式"
+
+msgid "Dark theme"
+msgstr "深色主题"
+
+msgid "Deleting leftover files…"
+msgstr "正在删除残留文件…"
+
+msgid "Docked"
+msgstr "固定"
+
+msgid "Docked, floating on the page, or the page inset"
+msgstr "固定、悬浮于页面上方或缩进布局"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Downloading the package…"
+msgstr "正在下载安装包…"
+
+msgid "Earlier"
+msgstr "更早"
+
+msgid "Fill"
+msgstr "填充"
+
+msgid "Fit"
+msgstr "适应"
+
+msgid "Floating"
+msgstr "悬浮"
+
+msgid "Floating pills, or a bar along the top"
+msgstr "悬浮胶囊或顶部导航栏"
+
+msgid "Font"
+msgstr "字体"
+
+msgid "Foreground"
+msgstr "前景色"
+
+msgid "Generating the icons…"
+msgstr "正在生成图标…"
+
+msgid "Green"
+msgstr "绿色"
+
+msgid "Hue"
+msgstr "色相"
+
+msgid "Import %s theme"
+msgstr "导入%s主题"
+
+msgid "Import theme"
+msgstr "导入主题"
+
+msgid "Inset"
+msgstr "内嵌"
+
+msgid "Installed fonts"
+msgstr "已安装字体"
+
+msgid "Installing…"
+msgstr "安装中…"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Light Mode"
+msgstr "浅色模式"
+
+msgid "Light theme"
+msgstr "浅色主题"
+
+msgid "Logo"
+msgstr "标志"
+
+msgid "Looking up the latest release…"
+msgstr "正在查找最新版本…"
+
+msgid "Maximum width of the page content"
+msgstr "页面内容的最大宽度"
+
+msgid "Monthly"
+msgstr "每月"
+
+msgid "Navbar"
+msgstr "顶部导航"
+
+msgid "Neither opkg nor apk was found on this router."
+msgstr "此路由器未找到 opkg 或 apk 包管理器。"
+
+msgid "No release found"
+msgstr "未找到版本"
+
+msgid "No release was found. Check the internet connection of the router and try again."
+msgstr "未找到版本，请检查路由器网络连接后重试。"
+
+msgid "Not checked yet"
+msgstr "尚未检查"
+
+msgid "Orange"
+msgstr "橙色"
+
+msgid "Outline (theme default) · wears the accent"
+msgstr "Outline（主题默认）· 使用强调色"
+
+msgid "Page colour over it"
+msgstr "上方覆盖页面背景色"
+
+msgid "Paste a theme string copied from another router (outline-theme-v1:…) or from Codex (codex-theme-v1:…)."
+msgstr "粘贴从其他路由器（outline-theme-v1:…）或 Codex（codex-theme-v1:…）复制的主题字符串。"
+
+msgid "Picture"
+msgstr "图片"
+
+msgid "Pills"
+msgstr "胶囊"
+
+msgid "Pink"
+msgstr "粉色"
+
+msgid "Position"
+msgstr "位置"
+
+msgid "Purple"
+msgstr "紫色"
+
+msgid "Reduce animations or match your system"
+msgstr "减少动画或跟随系统设置"
+
+msgid "Reduce motion"
+msgstr "减少动态效果"
+
+msgid "Regular"
+msgstr "常规"
+
+msgid "Remove Outline completely"
+msgstr "彻底移除 Outline"
+
+msgid "Remove Outline completely?"
+msgstr "彻底移除 Outline？"
+
+msgid "Remove everything"
+msgstr "全部移除"
+
+msgid "Removing Outline completely"
+msgstr "正在彻底移除 Outline"
+
+msgid "Removing the package…"
+msgstr "正在卸载软件包…"
+
+msgid "Reset to default"
+msgstr "恢复默认"
+
+msgid "Same as UI font"
+msgstr "与界面字体相同"
+
+msgid "Same as the logo"
+msgstr "与标志相同"
+
+msgid "Semibold"
+msgstr "半粗体"
+
+msgid "Separate light and dark modes"
+msgstr "独立设置浅色与深色模式"
+
+msgid "Show installed fonts…"
+msgstr "显示已安装的字体…"
+
+msgid "Sidebar"
+msgstr "侧边栏"
+
+msgid "Sidebar and sign-in page"
+msgstr "侧边栏和登录页"
+
+msgid "Stretch"
+msgstr "拉伸"
+
+msgid "Switching LuCI back to Bootstrap…"
+msgstr "正在将 LuCI 切回 Bootstrap…"
+
+msgid "Switching LuCI to Outline…"
+msgstr "正在将 LuCI 切换至 Outline…"
+
+msgid "Tab, home screen and app · every size is made from one picture"
+msgstr "浏览器标签页、主屏幕和应用 · 由同一张图片生成各尺寸图标"
+
+msgid "The browser did not allow reading installed fonts."
+msgstr "浏览器不允许读取已安装的字体。"
+
+msgid "The downloaded package did not match its checksum; nothing was installed."
+msgstr "下载的软件包校验和不匹配，未安装任何内容。"
+
+msgid "The image could not be read"
+msgstr "无法读取图片"
+
+msgid "The image could not be rendered"
+msgstr "无法渲染图片"
+
+msgid "The latest release has no package for this router’s package manager."
+msgstr "最新版本没有适用于此路由器包管理器的安装包。"
+
+msgid "The operation could not be started."
+msgstr "无法启动操作。"
+
+msgid "The operation failed (%s)."
+msgstr "操作失败（%s）。"
+
+msgid "The package could not be downloaded."
+msgstr "无法下载安装包。"
+
+msgid "The package manager could not install the package. See the log below."
+msgstr "包管理器无法安装软件包，请查看下方日志。"
+
+msgid "The package manager could not remove the package. See the log below."
+msgstr "包管理器无法卸载软件包，请查看下方日志。"
+
+msgid "The release points at an unexpected download address; nothing was installed."
+msgstr "版本指向意外下载地址，未安装任何内容。"
+
+msgid "The settings service did not answer. Reload the page; if it persists, restart rpcd."
+msgstr "设置服务无响应。请刷新页面；若问题持续，请重启 rpcd。"
+
+msgid "The theme, its settings and every uploaded image are deleted. This cannot be undone."
+msgstr "主题、设置及所有上传的图片将被删除。此操作不可撤销。"
+
+msgid "The theme, its settings and uploaded images; LuCI goes back to Bootstrap"
+msgstr "移除主题、设置和上传的图片，LuCI 将恢复 Bootstrap"
+
+msgid "Theme"
+msgstr "主题"
+
+msgid "Tile"
+msgstr "平铺"
+
+msgid "UI font size"
+msgstr "界面字号"
+
+msgid "UI font style"
+msgstr "界面字重"
+
+msgid "Unable to save the appearance settings: %s"
+msgstr "无法保存外观设置：%s"
+
+msgid "Uninstalling Outline"
+msgstr "正在卸载 Outline"
+
+msgid "Up to date"
+msgstr "已是最新版"
+
+msgid "Updating Outline"
+msgstr "正在更新 Outline"
+
+msgid "Upload a PNG, JPG or WebP picture"
+msgstr "上传 PNG、JPG 或 WebP 图片"
+
+msgid "Upload an SVG, PNG, JPG or WebP picture"
+msgstr "上传 SVG、PNG、JPG 或 WebP 图片"
+
+msgid "Upload failed"
+msgstr "上传失败"
+
+msgid "Upload failed (HTTP %s)"
+msgstr "上传失败（HTTP %s）"
+
+msgid "Uploading…"
+msgstr "上传中…"
+
+msgid "Use a PNG, JPG or WebP picture."
+msgstr "请使用 PNG、JPG 或 WebP 图片。"
+
+msgid "Use an SVG, PNG, JPG or WebP picture."
+msgstr "请使用 SVG、PNG、JPG 或 WebP 图片。"
+
+msgid "Use custom font value…"
+msgstr "使用自定义字体值…"
+
+msgid "Version %s is available"
+msgstr "版本 %s 可用"
+
+msgid "Visual style"
+msgstr "视觉样式"
+
+msgid "Weekly"
+msgstr "每周"
+
+msgid "White"
+msgstr "白色"
+
+msgid "Working…"
+msgstr "处理中…"
+
+msgid "Yellow"
+msgstr "黄色"
+
+msgid "checked %s"
+msgstr "检查于 %s"
+
+msgid "installs newer releases"
+msgstr "安装较新版本"
+
+msgid "no answer from the router"
+msgstr "路由器无响应"
+
+msgid "Redirecting"
+msgstr "正在跳转"
+
+msgid "Log in to manage %s %s."
+msgstr "登录以管理 %s %s。"
+
+msgid "No password is set yet: continue, then set one under System › Administration."
+msgstr "尚未设置密码：继续登录后，请在「系统 › 管理权」中设置密码。"
+
+msgid "Use the password of the router's root account."
+msgstr "请输入路由器 root 账户的密码。"
+
+msgid "You'll stay signed in until you log out."
+msgstr "在主动退出前，你将保持登录状态。"
+
+msgid "Outline Theme"
+msgstr "Outline 主题"
+

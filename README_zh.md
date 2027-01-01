@@ -1,3 +1,5 @@
+> **Kook 修改版（基于 Outline 1.5.1）**：[原作者仓库](https://github.com/tickcount/luci-theme-outline)。增加 iStoreOS 排版兼容、简体中文汉化和 iOS 主屏幕图标修复。尚未发布安装包时，请不要运行安装命令。[修改记录](KOOK-CHANGES.md)。
+
 <div align="center">
 
 <img src=".dev/public/outline/images/favicon.svg" alt="Outline" width="88" height="88">
@@ -6,9 +8,9 @@
 
 **一款 ChatGPT 风格的 OpenWrt LuCI 主题。**
 
-<a href="https://github.com/tickcount/luci-theme-outline/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/release/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="最新版本" src="https://shieldcn.dev/github/release/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
-<a href="https://github.com/tickcount/luci-theme-outline/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ci/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="CI" src="https://shieldcn.dev/github/ci/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
-<a href="https://github.com/tickcount/luci-theme-outline/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/downloads/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="下载量" src="https://shieldcn.dev/github/downloads/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
+<a href="https://github.com/Kook-9527/luci-theme-outline/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/release/Kook-9527/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="最新版本" src="https://shieldcn.dev/github/release/Kook-9527/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
+<a href="https://github.com/Kook-9527/luci-theme-outline/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ci/Kook-9527/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="CI" src="https://shieldcn.dev/github/ci/Kook-9527/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
+<a href="https://github.com/Kook-9527/luci-theme-outline/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/downloads/Kook-9527/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="下载量" src="https://shieldcn.dev/github/downloads/Kook-9527/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
 <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/license-Apache%202.0.svg?variant=secondary&font=geist&logo=lu:Scale&mode=dark"><img alt="许可证：Apache 2.0" src="https://shieldcn.dev/badge/license-Apache%202.0.svg?variant=secondary&font=geist&logo=lu:Scale&mode=light"></picture></a>
 <br>
 <a href="https://openwrt.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/OpenWrt-%E2%89%A5%2023.05%20%C2%B7%20ipk%20%C2%B7%20apk.svg?variant=secondary&font=geist&logo=openwrt&mode=dark"><img alt="OpenWrt 23.05 及以上" src="https://shieldcn.dev/badge/OpenWrt-%E2%89%A5%2023.05%20%C2%B7%20ipk%20%C2%B7%20apk.svg?variant=secondary&font=geist&logo=openwrt&mode=light"></picture></a>
@@ -36,7 +38,7 @@ Outline 让路由器的 LuCI 看起来、用起来都像 **ChatGPT 的设置页*
 1. 在路由器上（通过 SSH）**安装**：
 
    ```sh
-   wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh
+   wget -qO- https://raw.githubusercontent.com/Kook-9527/luci-theme-outline/master/install.sh | sh
    ```
 
 2. **刷新 LuCI**。脚本会把 Outline 设为当前主题。
@@ -160,7 +162,7 @@ Outline 让路由器的 LuCI 看起来、用起来都像 **ChatGPT 的设置页*
 ## 📥 安装
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh
+wget -qO- https://raw.githubusercontent.com/Kook-9527/luci-theme-outline/master/install.sh | sh
 ```
 
 脚本会从最新 Release 中选择 `.ipk`（opkg，OpenWrt 24.10 及以下）或 `.apk`（apk，25.12 起），
@@ -174,7 +176,7 @@ wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/
 选项写在 `sh -s --` 之后：
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh -s -- --uninstall
+wget -qO- https://raw.githubusercontent.com/Kook-9527/luci-theme-outline/master/install.sh | sh -s -- --uninstall
 ```
 
 | 选项            | 作用                                       |
@@ -197,7 +199,7 @@ wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/
 **使用 Docker**，与发布流程相同：
 
 ```sh
-git clone https://github.com/tickcount/luci-theme-outline.git
+git clone https://github.com/Kook-9527/luci-theme-outline.git
 cd luci-theme-outline
 .dev/scripts/build-packages.sh        # 或：ipk | apk
 ```
@@ -208,7 +210,7 @@ cd luci-theme-outline
 **在你自己的源码树或 SDK 中**（需已安装 feeds；24.10 及以下构建 `.ipk`，25.12 起构建 `.apk`）：
 
 ```sh
-git clone https://github.com/tickcount/luci-theme-outline.git package/luci-theme-outline
+git clone https://github.com/Kook-9527/luci-theme-outline.git package/luci-theme-outline
 (cd package/luci-theme-outline/.dev && pnpm install --frozen-lockfile && pnpm build)
 ./scripts/feeds update -a && ./scripts/feeds install -a
 make menuconfig    # LuCI → Themes → luci-theme-outline

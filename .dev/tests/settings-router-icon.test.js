@@ -106,9 +106,20 @@ test("Outline: one SVG carries both looks and no background", () => {
   assert.match(svg, /fill="#10a37f"/);
 });
 
-test("Outline: a baked App icon is one SVG favicon, no rasters", async () => {
+test("Outline: a baked App icon includes its SVG and all raster formats", async () => {
   const { uci, rpc } = stubs({});
-  const { p, brand } = page(uci, rpc, "#10a37f", "#10a37f");
+  const generated = {};
+  for (const [slot, name, type] of [
+    ["favicon", "favicon.png", "image/png"],
+    ["favicon_ico", "favicon.ico", "image/x-icon"],
+    ["apple_touch", "apple-touch-icon.png", "image/png"],
+    ["pwa_192", "app-192.png", "image/png"],
+    ["pwa_512", "app-512.png", "image/png"],
+  ])
+    generated[slot] = new File(["fixture"], name, { type });
+  const { p, brand } = page(uci, rpc, "#10a37f", "#10a37f", {
+    generate: async () => generated,
+  });
   const b = brand.create(
     LIB,
     () => {},
@@ -117,10 +128,22 @@ test("Outline: a baked App icon is one SVG favicon, no rasters", async () => {
   const sent = [];
   b.send = (slot, file) => {
     sent.push([slot, file.name, file.type]);
-    return Promise.resolve(slot + "-1.svg");
+    return Promise.resolve(slot + "-1." + file.name.split(".").pop());
   };
-  assert.deepEqual(await b.iconFiles(), { favicon: "favicon-1.svg" });
-  assert.deepEqual(sent, [["favicon", "favicon.svg", "image/svg+xml"]]);
+  assert.deepEqual(await b.iconFiles(), {
+    favicon: "favicon-1.svg",
+    favicon_ico: "favicon_ico-1.ico",
+    apple_touch: "apple_touch-1.png",
+    pwa_192: "pwa_192-1.png",
+    pwa_512: "pwa_512-1.png",
+  });
+  assert.deepEqual(sent, [
+    ["favicon", "favicon.svg", "image/svg+xml"],
+    ["favicon_ico", "favicon.ico", "image/x-icon"],
+    ["apple_touch", "apple-touch-icon.png", "image/png"],
+    ["pwa_192", "app-192.png", "image/png"],
+    ["pwa_512", "app-512.png", "image/png"],
+  ]);
 });
 
 test("Outline: the stock accent uploads nothing", async () => {
@@ -319,4 +342,27 @@ test("Save: another App icon picture still fills all five icon slots", async () 
   assert.equal(conf.branding.icon, "openwrt");
   assert.equal(conf.branding.icon_router, undefined);
   assert.equal(conf.branding.logo, undefined, "stock accent: no logo upload");
+});
+
+test("Bundled stock PWA icons have the advertised square PNG sizes", () => {
+  const imageDir = join(root, ".dev/public/outline/images");
+  for (const [name, size] of [
+    ["apple-touch-icon.png", 180],
+    ["app-192.png", 192],
+    ["app-512.png", 512],
+  ]) {
+    const b = readFileSync(join(imageDir, name));
+    assert.equal(b.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+    assert.equal(b.readUInt32BE(16), size);
+    assert.equal(b.readUInt32BE(20), size);
+  }
+  const manifest = JSON.parse(readFileSync(join(imageDir, "site.webmanifest")));
+  assert.equal(manifest.start_url, "/cgi-bin/luci/");
+  for (const size of [192, 512])
+    assert.ok(manifest.icons.some((i) => i.sizes === size + "x" + size));
+  const header = readFileSync(
+    join(root, "ucode/template/themes/outline/header.ut"),
+    "utf8",
+  );
+  assert.match(header, /apple_touch.*apple-touch-icon\.png/);
 });

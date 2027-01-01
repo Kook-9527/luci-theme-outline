@@ -84,7 +84,8 @@ test("production assets stay within raw-transfer budgets", () => {
   // shimmering line (~1 KB).
   // 248K: the blur behind the open phone drawer and its frost over a
   // backdrop (Safari still needs -webkit-backdrop-filter beside each).
-  assert.ok(main <= 248_000, `main.css ${main} B exceeds 248 KB`);
+  // iStoreOS scoped compatibility rules add about 3 KB.
+  assert.ok(main <= 252_000, `main.css ${main} B exceeds 252 KB`);
   // 11.5K: the login card -- loading/password/connected states, the
   // skiper21-style field, shimmer, selection colour and the view-transition
   // hand-off to LuCI.
@@ -92,7 +93,8 @@ test("production assets stay within raw-transfer budgets", () => {
   // site root; the sign-in after Family's (a centred column, the footnote,
   // the error's reveal, the footer pill and links, its spring curve as a
   // CSS linear()).
-  assert.ok(login <= 15_500, `login.css ${login} B exceeds 15.5 KB`);
+  // Scoped shared header selectors add about 0.17 KB.
+  assert.ok(login <= 15_800, `login.css ${login} B exceeds 15.8 KB`);
   // 17.5K: palette tabs (third-level nodes, redirect-parent folding, legacy
   // recents mapping, parent-aware scoring, per-segment path words) added
   // ~1.2 KB; the admin total below moved by the same amount.
@@ -135,8 +137,9 @@ test("production assets stay within raw-transfer budgets", () => {
     // 322.5K: Appearance › Navigation's styles and the backdrop (main.css
     // +25.5 KB, menu and sidebar JS +2 KB).
     // 323K: the sidebar's scroll hold for polled views in Safari, ~0.4 KB.
-    main + menu + router + sidebar + font <= 323_000,
-    "admin assets exceed 323 KB",
+    // 327K: measured iStoreOS compatibility styles.
+    main + menu + router + sidebar + font <= 327_000,
+    "admin assets exceed 327 KB",
   );
   assert.ok(login + font + logo <= 60_000, "login assets exceed 60 KB");
 });

@@ -1,3 +1,5 @@
+> **Kook fork (based on Outline 1.5.1).** [Original project and author](https://github.com/tickcount/luci-theme-outline). Adds iStoreOS layout fixes, Simplified Chinese translations and iOS home-screen icons. Source snapshot only until a fork release is published. See [changes](KOOK-CHANGES.md).
+
 <div align="center">
 
 <img src=".dev/public/outline/images/favicon.svg" alt="Outline" width="88" height="88">
@@ -6,9 +8,9 @@
 
 **A ChatGPT-style LuCI theme for OpenWrt.**
 
-<a href="https://github.com/tickcount/luci-theme-outline/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/release/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="Latest release" src="https://shieldcn.dev/github/release/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
-<a href="https://github.com/tickcount/luci-theme-outline/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ci/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="CI" src="https://shieldcn.dev/github/ci/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
-<a href="https://github.com/tickcount/luci-theme-outline/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/downloads/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="Downloads" src="https://shieldcn.dev/github/downloads/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
+<a href="https://github.com/Kook-9527/luci-theme-outline/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/release/Kook-9527/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="Latest release" src="https://shieldcn.dev/github/release/Kook-9527/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
+<a href="https://github.com/Kook-9527/luci-theme-outline/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ci/Kook-9527/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="CI" src="https://shieldcn.dev/github/ci/Kook-9527/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
+<a href="https://github.com/Kook-9527/luci-theme-outline/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/downloads/Kook-9527/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="Downloads" src="https://shieldcn.dev/github/downloads/Kook-9527/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
 <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/license-Apache%202.0.svg?variant=secondary&font=geist&logo=lu:Scale&mode=dark"><img alt="License: Apache 2.0" src="https://shieldcn.dev/badge/license-Apache%202.0.svg?variant=secondary&font=geist&logo=lu:Scale&mode=light"></picture></a>
 <br>
 <a href="https://openwrt.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/OpenWrt-%E2%89%A5%2023.05%20%C2%B7%20ipk%20%C2%B7%20apk.svg?variant=secondary&font=geist&logo=openwrt&mode=dark"><img alt="OpenWrt 23.05 and later" src="https://shieldcn.dev/badge/OpenWrt-%E2%89%A5%2023.05%20%C2%B7%20ipk%20%C2%B7%20apk.svg?variant=secondary&font=geist&logo=openwrt&mode=light"></picture></a>
@@ -37,7 +39,7 @@ including the apps you added, follows it.
 1. **Install** on the router (over SSH):
 
    ```sh
-   wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh
+   wget -qO- https://raw.githubusercontent.com/Kook-9527/luci-theme-outline/master/install.sh | sh
    ```
 
 2. **Reload LuCI.** The script makes Outline the active theme.
@@ -165,7 +167,7 @@ How it works: [.dev/docs/settings.md](.dev/docs/settings.md).
 ## 📥 Install
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh
+wget -qO- https://raw.githubusercontent.com/Kook-9527/luci-theme-outline/master/install.sh | sh
 ```
 
 The script picks the `.ipk` (opkg, OpenWrt 24.10 and earlier) or the `.apk`
@@ -180,7 +182,7 @@ installs it and makes Outline the active LuCI theme. Run it again to update.
 Pass options after `sh -s --`:
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh -s -- --uninstall
+wget -qO- https://raw.githubusercontent.com/Kook-9527/luci-theme-outline/master/install.sh | sh -s -- --uninstall
 ```
 
 | Option          | Effect                                                       |
@@ -205,7 +207,7 @@ Updates and removal are also in LuCI, in the Outline section of
 **With Docker**, as the release does:
 
 ```sh
-git clone https://github.com/tickcount/luci-theme-outline.git
+git clone https://github.com/Kook-9527/luci-theme-outline.git
 cd luci-theme-outline
 .dev/scripts/build-packages.sh        # or: ipk | apk
 ```
@@ -217,7 +219,7 @@ SDK) in Docker, and writes them with `sha256sums.txt` to `dist/`.
 build `.ipk`, 25.12 and later `.apk`):
 
 ```sh
-git clone https://github.com/tickcount/luci-theme-outline.git package/luci-theme-outline
+git clone https://github.com/Kook-9527/luci-theme-outline.git package/luci-theme-outline
 (cd package/luci-theme-outline/.dev && pnpm install --frozen-lockfile && pnpm build)
 ./scripts/feeds update -a && ./scripts/feeds install -a
 make menuconfig    # LuCI → Themes → luci-theme-outline

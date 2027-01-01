@@ -146,10 +146,9 @@
 	const backdrop_coat = int_in(appearance.backdrop_coat, 86, 100, 90);
 	const backdrop_fit = { fit: 'fit', stretch: 'stretch', center: 'center', tile: 'tile' }[appearance.backdrop_fit] ?? 'fill';
 	const favicon_type = match(favicon_url, /\.svg(\?|$)/) ? 'image/svg+xml' : (match(favicon_url, /\.png(\?|$)/) ? 'image/png' : '');
-	// The theme's own icon is SVG only (favicon.svg); an ICO and an Apple
-	// touch icon exist only when an App icon picture was rendered into them.
-	const favicon_ico_url = brand_url('favicon_ico', null);
-	const apple_touch_url = brand_url('apple_touch', null);
+	// The bundled icon supplies the stock raster fallbacks; custom slots take precedence.
+	const favicon_ico_url = brand_url('favicon_ico', `${media}/images/favicon.ico`);
+	const apple_touch_url = brand_url('apple_touch', `${media}/images/apple-touch-icon.png`);
 	// The installed web app's manifest follows the PWA slots and name. It is
 	// written here, on render, whenever the committed settings no longer
 	// match the file -- after Save & Apply the next page brings it up to date.
@@ -164,7 +163,9 @@
 	if (length(pwa_icons) || app_name) {
 		if (!length(pwa_icons))
 			pwa_icons = [
-				{ src: `${media}/images/favicon.svg`, sizes: 'any', type: 'image/svg+xml' }
+				{ src: `${media}/images/favicon.svg`, sizes: 'any', type: 'image/svg+xml' },
+				{ src: `${media}/images/app-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+				{ src: `${media}/images/app-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
 			];
 		const manifest = sprintf('%J', {
 			name: app_name ?? 'Outline', short_name: app_name ?? 'Outline', start_url: '/cgi-bin/luci/', display: 'standalone',
@@ -224,7 +225,7 @@
 		{% endif %}
 		<link rel="icon" href="{{ favicon_url }}"{% if (favicon_type): %} type="{{ favicon_type }}"{% endif %}>
 		{% if (favicon_ico_url): %}<link rel="icon" href="{{ favicon_ico_url }}" sizes="any">{% endif %}
-		{% if (apple_touch_url): %}<link rel="apple-touch-icon" href="{{ apple_touch_url }}">{% endif %}
+		{% if (apple_touch_url): %}<link rel="apple-touch-icon" sizes="180x180" href="{{ apple_touch_url }}">{% endif %}
 		<link rel="manifest" href="{{ manifest_url }}">
 		{% if (dispatched && dispatched.css): %}
 		<link rel="stylesheet" href="{{ resource }}/{{ dispatched.css }}" data-luci-node-css="{{ entityencode(dispatched.css, true) }}">

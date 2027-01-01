@@ -462,15 +462,14 @@ Brand.prototype = {
   /* ── Save / Reset ── */
 
   /* Render and upload the five icon sizes when the App icon changed (or
-     they are missing); resolves to { slot: name } or null for the theme's
-     own icons (Outline in the stock accent). */
+     they are missing); resolves to { slot: name } or null for the bundled
+     stock icon set (Outline in the stock accent). */
   iconFiles() {
     const outline = this.iconChoice(this.state) == "outline";
     if (outline && this.outlineKey(this.state) == "stock")
       return Promise.resolve(null);
-    /* Outline is SVG only: one favicon, no rasters (header.ut then serves
-       no ICO and no Apple touch icon). */
-    const slots = outline ? ["favicon"] : ICON_SLOTS;
+    /* All custom icons need the Apple touch and PWA rasters, including Outline. */
+    const slots = ICON_SLOTS;
     const b = uci.get("outline", "branding") || {};
     if (
       this.iconKey(this.state) == this.iconKey(this.saved) &&
@@ -480,16 +479,14 @@ Brand.prototype = {
       slots.forEach((s) => (keep[s] = b[s]));
       return Promise.resolve(keep);
     }
-    if (outline) {
-      const file = new File(
-        [routericon.svg(this.accent().hex)],
-        "favicon.svg",
-        { type: "image/svg+xml" },
-      );
-      return this.send("favicon", file).then((n) => ({ favicon: n }));
-    }
     w.toast(_("Generating the icons…"));
     return icons.generate(this.iconUrl()).then((files) => {
+      if (outline)
+        files.favicon = new File(
+          [routericon.svg(this.accent().hex)],
+          "favicon.svg",
+          { type: "image/svg+xml" },
+        );
       const out = {};
       return ICON_SLOTS.reduce(
         (p, slot) =>

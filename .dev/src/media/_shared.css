@@ -77,14 +77,17 @@ img {
    and ignore the parent's `color`, so flatten them to a single tone and invert
    for dark mode (per-context opacity stays in each stylesheet). In the top
    bar only the buttons' icons: the brand pill's logo keeps its colours. */
-.card-header button img,
+:where(#main-wrapper > .content-card > header).card-header button img,
 .login-input-icon img,
 .login-pw-toggle img,
 img.outline-icon {
   filter: brightness(0) saturate(100%);
 }
 
-html[data-darkmode="true"] .card-header button img,
+html[data-darkmode="true"]
+  :where(#main-wrapper > .content-card > header).card-header
+  button
+  img,
 html[data-darkmode="true"] .login-input-icon img,
 html[data-darkmode="true"] .login-pw-toggle img,
 html[data-darkmode="true"] img.outline-icon {
@@ -94,12 +97,12 @@ html[data-darkmode="true"] img.outline-icon {
 /* Per-context opacity tuning for the flattened <img> icons above. The card
    header's icons are theme chrome on every admin page, so they stay here;
    the sidebar's (rail, title row) are tuned in _layout.css. */
-.card-header button img,
+:where(#main-wrapper > .content-card > header).card-header button img,
 img.outline-icon {
   opacity: 0.65;
 }
 
-.card-header button:hover img,
+:where(#main-wrapper > .content-card > header).card-header button:hover img,
 #sidebar a.sidebar-nav-parent img.outline-icon {
   opacity: 1;
 }

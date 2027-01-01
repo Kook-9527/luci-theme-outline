@@ -77,7 +77,7 @@ repo() {
 	case "$r" in
 		*/*) case "$r" in *[!A-Za-z0-9._/-]*|*..*) ;; *) echo "$r"; return ;; esac ;;
 	esac
-	echo tickcount/luci-theme-outline
+	echo Kook-9527/luci-theme-outline
 }
 
 # Resolve the latest release into REL_TAG, REL_VERSION, REL_URL and
