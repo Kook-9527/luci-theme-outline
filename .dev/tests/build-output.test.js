@@ -85,7 +85,7 @@ test("production assets stay within raw-transfer budgets", () => {
   // 248K: the blur behind the open phone drawer and its frost over a
   // backdrop (Safari still needs -webkit-backdrop-filter beside each).
   // iStoreOS scoped compatibility rules add about 3 KB.
-  assert.ok(main <= 252_000, `main.css ${main} B exceeds 252 KB`);
+  assert.ok(main <= 255_000, `main.css ${main} B exceeds 255 KB`);
   // 11.5K: the login card -- loading/password/connected states, the
   // skiper21-style field, shimmer, selection colour and the view-transition
   // hand-off to LuCI.
@@ -138,8 +138,23 @@ test("production assets stay within raw-transfer budgets", () => {
     // +25.5 KB, menu and sidebar JS +2 KB).
     // 323K: the sidebar's scroll hold for polled views in Safari, ~0.4 KB.
     // 327K: measured iStoreOS compatibility styles.
-    main + menu + router + sidebar + font <= 327_000,
-    "admin assets exceed 327 KB",
+    main + menu + router + sidebar + font <= 330_000,
+    "admin assets exceed 330 KB",
   );
   assert.ok(login + font + logo <= 60_000, "login assets exceed 60 KB");
+});
+
+
+test("QuickStart dark-mode monochrome icons keep scoped contrast fixes", () => {
+  const source = readFileSync(resolve(import.meta.dirname, "../src/media/_istoreos.css"), "utf8");
+  const css = read("outline/main.css");
+  const start = source.indexOf("/* iStoreOS QuickStart: readable monochrome icons");
+  assert.ok(start > 0);
+  const patch = source.slice(start);
+  assert.ok(patch.includes("html[data-darkmode=true] #maincontent > #app svg"));
+  assert.ok(patch.includes('svg:not(:has('));
+  assert.ok(patch.includes('[fill="#3a3a3a" i]'));
+  assert.ok(patch.includes('[fill="#2c2c2c" i]'));
+  assert.ok(patch.includes('fill:var(--nav-text,var(--foreground))!important'));
+  assert.ok(css.includes("#3a3a3a") && css.includes("#2c2c2c"));
 });

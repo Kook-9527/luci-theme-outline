@@ -6,6 +6,7 @@
 
 - **iStoreOS 排版兼容**：修复手机、PC 顶栏与 QuickStart 卡片冲突、首页顶部留白、型号区域排版；手机端选项卡自动换行。
 - **完整简体中文化**：独立 LuCI 翻译目录，补齐 152 项主题设置、更新、外观和登录提示；保留原语言与品牌名称。
+- **暗黑模式图标**：QuickStart 的设备管理、IP 显示/隐藏和其他固定深色单色 SVG 自动适配暗色前景；保留彩色状态、插图及日间模式（主软路由实机确认）。
 - **iPhone 主屏幕图标**：保留 SVG favicon，生成 Apple touch 180×180、PWA 192×192/512×512 和 ICO；Apple touch PNG 使用透明底，实机验证可随 iOS 主屏幕外观适配。已有白底自定义图标在下次保存品牌设置时重新生成。
 - **安装与升级**：安装脚本和更新器默认指向 Kook 仓库；保留已设置的其他自定义更新源，新增只读校验模式，包下载后校验 SHA-256，保持原有设置。
 
@@ -18,7 +19,7 @@ wget -qO- https://raw.githubusercontent.com/Kook-9527/luci-theme-outline/master/
 ```
 
 - [IPK / APK 安装包及校验文件](https://github.com/Kook-9527/luci-theme-outline/releases/latest)
-- 支持 opkg（OpenWrt 24.10 及此前）和 apk（25.12 及以后）；安装器自动选择包格式。
+- 支持使用新版 ucode LuCI 的 OpenWrt 24.10/iStoreOS（opkg）和 OpenWrt 25.12（apk）；不支持旧版 Lua LuCI（如 ImmortalWrt 21.02），不要强行安装。安装器自动选择包格式。
 - 只检查下载及 SHA-256，不修改配置或安装：在命令最后改为 sh -s -- --check。
 - 指定版本：sh -s -- --version v1.5.1。
 - 安装但保留现有主题：sh -s -- --no-activate。
