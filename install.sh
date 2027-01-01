@@ -7,6 +7,7 @@
 # Options (after `sh -s --` when piped):
 #   --version vX.Y.Z   install that release instead of the latest
 #   --no-activate      install without switching LuCI to Outline
+#   --check            download and verify only; do not install or change settings
 #   --uninstall        remove the theme; its settings stay in /etc/config/outline
 #   --purge            remove the theme, its settings and uploaded brand images
 #
@@ -24,15 +25,17 @@ DEPS="luci-base rpcd-mod-ucode ucode-mod-fs ucode-mod-uci uclient-fetch jsonfilt
 VERSION=
 ACTIVATE=1
 ACTION=install
+CHECK_ONLY=0
 
 while [ $# -gt 0 ]; do
 	case "$1" in
-		--version) VERSION="$2"; shift 2 ;;
+		--version) [ $# -ge 2 ] && [ -n "$2" ] || { echo "install.sh: --version requires a value" >&2; exit 2; }; VERSION="$2"; shift 2 ;;
 		--version=*) VERSION="${1#*=}"; shift ;;
 		--no-activate) ACTIVATE=0; shift ;;
+		--check) CHECK_ONLY=1; shift ;;
 		--uninstall) ACTION=uninstall; shift ;;
 		--purge) ACTION=purge; shift ;;
-		-h|--help) echo "usage: install.sh [--version vX.Y.Z] [--no-activate] [--uninstall | --purge]"; exit 0 ;;
+		-h|--help) echo "usage: install.sh [--version vX.Y.Z] [--no-activate] [--check | --uninstall | --purge]"; exit 0 ;;
 		*) echo "install.sh: unknown option $1" >&2; exit 2 ;;
 	esac
 done
@@ -40,6 +43,8 @@ done
 say() { printf '\033[1m›\033[0m %s\n' "$*"; }
 die() { printf '\033[31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 
+printf '%s' "$REPO" | grep -Eq '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$' || die "invalid repository"
+[ "$CHECK_ONLY" = 0 ] || [ "$ACTION" = install ] || die "--check cannot remove the theme"
 [ "$(id -u)" = 0 ] || die "run this as root on the router"
 [ -f /etc/openwrt_release ] || die "this does not look like OpenWrt"
 
@@ -52,12 +57,25 @@ TMP="$(mktemp -d /tmp/outline-install.XXXXXX)"
 trap 'rm -rf "$TMP"' EXIT INT TERM
 
 fetch() { # url file [accept]
-	if command -v uclient-fetch >/dev/null 2>&1; then uclient-fetch -q -T 30 ${3:+--header="Accept: $3"} -O "$2" "$1" 2>/dev/null
-	elif command -v wget >/dev/null 2>&1; then wget -q ${3:+--header="Accept: $3"} -O "$2" "$1"
-	elif command -v curl >/dev/null 2>&1; then curl -fsSL ${3:+-H "Accept: $3"} -o "$2" "$1"
-	else return 1
-	fi
-	[ -s "$2" ]
+	# Clear incomplete/stale output; a failed transfer must never count as success.
+	local url="$1" dst="$2" accept="${3:-}"
+	rm -f "$dst"
+	if command -v curl >/dev/null 2>&1 && {
+		if [ -n "$accept" ]; then curl -fsSL --connect-timeout 10 --max-time 60 -H "Accept: $accept" -o "$dst" "$url"
+		else curl -fsSL --connect-timeout 10 --max-time 60 -o "$dst" "$url"; fi
+	} && [ -s "$dst" ]; then return 0; fi
+	rm -f "$dst"
+	if command -v uclient-fetch >/dev/null 2>&1 && {
+		if [ -n "$accept" ]; then uclient-fetch -q -T 30 --header="Accept: $accept" -O "$dst" "$url"
+		else uclient-fetch -q -T 30 -O "$dst" "$url"; fi
+	} && [ -s "$dst" ]; then return 0; fi
+	rm -f "$dst"
+	if command -v wget >/dev/null 2>&1 && {
+		if [ -n "$accept" ]; then wget -q -T 30 --header="Accept: $accept" -O "$dst" "$url"
+		else wget -q -T 30 -O "$dst" "$url"; fi
+	} && [ -s "$dst" ]; then return 0; fi
+	rm -f "$dst"
+	return 1
 }
 
 json() { # file expression -- jsonfilter is in every OpenWrt base image
@@ -88,7 +106,8 @@ deactivate() {
 			[ "$path" != "$MEDIA" ] && [ -d "/www$path" ] && { fallback="$path"; break; }
 		done
 	fi
-	if [ "$(uci -q get luci.main.mediaurlbase)" = "$MEDIA" ] && [ -n "$fallback" ]; then
+	if [ "$(uci -q get luci.main.mediaurlbase || true)" = "$MEDIA" ]; then
+		[ -n "$fallback" ] || die "no usable fallback LuCI theme; install Bootstrap before removal"
 		uci -q set luci.main.mediaurlbase="$fallback"
 	fi
 	uci -q delete luci.themes.Outline || true
@@ -98,6 +117,7 @@ deactivate() {
 remove() {
 	say "Switching LuCI away from Outline"
 	deactivate
+	[ ! -x /usr/libexec/outline/root-page ] || /usr/libexec/outline/root-page
 	if installed "$PKG"; then
 		say "Removing $PKG"
 		case "$PM" in
@@ -110,7 +130,8 @@ remove() {
 	rm -f /www/luci-static/resources/menu-outline.js /www/luci-static/resources/sidebar-outline.js \
 		/www/luci-static/resources/router-outline.js \
 		/usr/share/rpcd/ucode/luci.outline /usr/share/rpcd/acl.d/luci-theme-outline.json \
-		/usr/share/luci/menu.d/luci-theme-outline.json
+		/usr/share/luci/menu.d/luci-theme-outline.json \
+		/usr/lib/lua/luci/i18n/outline.zh-cn.lmo /www/outline.html
 	if [ "$ACTION" = purge ]; then
 		say "Deleting settings and brand images"
 		rm -rf /www/luci-static/outline-brand /etc/outline
@@ -137,6 +158,7 @@ TAG='' URLS='' SHA_FILE=''
 if [ -n "$VERSION" ]; then
 	TAG="$VERSION"
 	case "$TAG" in v*) ;; *) TAG="v$TAG" ;; esac
+	printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$' || die "invalid version"
 	if fetch "https://github.com/$REPO/releases/download/$TAG/manifest.json" "$TMP/manifest.json"; then
 		URLS="$(json "$TMP/manifest.json" '@.files[*].url' || true)"; SHA_FILE="$TMP/manifest.json"
 	fi
@@ -153,6 +175,7 @@ else
 	fi
 	[ -n "$TAG" ] || die "no release found -- check the router's internet connection"
 fi
+printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$' || die "invalid release tag"
 if [ -z "$URLS" ]; then
 	fetch "https://github.com/$REPO/releases/expanded_assets/$TAG" "$TMP/assets.html" ||
 		die "release $TAG not found"
@@ -164,7 +187,11 @@ case "$PM" in
 	*)   URL="$(echo "$URLS" | grep "/${PKG}_[^/]*_all\.ipk\$" | head -n1)" ;;
 esac
 [ -n "$URL" ] || die "release $TAG has no .$([ "$PM" = apk ] && echo apk || echo ipk) package"
-FILE="$TMP/${URL##*/}"
+NAME="${URL##*/}"
+case "$NAME" in ""|*[!A-Za-z0-9._-]*) die "invalid package filename" ;; esac
+[ "$URL" = "https://github.com/$REPO/releases/download/$TAG/$NAME" ] ||
+	die "unexpected release package URL"
+FILE="$TMP/$NAME"
 
 # The package's URL in GitHub's API, tried first: github.com sends every
 # answer, its redirects to release files too, with a Content-Security-Policy
@@ -175,10 +202,30 @@ FILE="$TMP/${URL##*/}"
 	fetch "https://api.github.com/repos/$REPO/releases/tags/$TAG" "$TMP/api.json" || true
 API_URL="$(json "$TMP/api.json" "@.assets[@.name='${URL##*/}'].url" || true)"
 case "$API_URL" in "https://api.github.com/repos/$REPO/releases/assets/"*) ;; *) API_URL='' ;; esac
-case "${API_URL##*/}" in *[!0-9]*) API_URL='' ;; esac
+case "${API_URL##*/}" in ""|*[!0-9]*) API_URL='' ;; esac
 API_SHA="$(json "$TMP/api.json" "@.assets[@.name='${URL##*/}'].digest" | sed -n 's/^sha256:\([0-9a-f]\{64\}\)$/\1/p')"
 
-# ── Install ──
+# ── Verify, then install ──
+
+want=''
+[ -z "$SHA_FILE" ] || want="$(json "$SHA_FILE" "@.files[@.name='$NAME'].sha256" || true)"
+[ -n "$want" ] || want="$API_SHA"
+if [ -z "$want" ] && fetch "https://github.com/$REPO/releases/download/$TAG/sha256sums.txt" "$TMP/sha256sums.txt"; then
+	want="$(awk -v name="$NAME" '$2==name || $2=="*"name {print $1; exit}' "$TMP/sha256sums.txt")"
+fi
+printf '%s' "$want" | grep -Eq '^[0-9a-f]{64}$' || die "no valid SHA-256 for $NAME; nothing was installed"
+verify_file() { [ -s "$FILE" ] && [ "$(sha256sum "$FILE" | cut -d' ' -f1)" = "$want" ]; }
+
+say "Downloading $NAME ($TAG)"
+if [ -z "$API_URL" ] || ! fetch "$API_URL" "$FILE" application/octet-stream || ! verify_file; then
+	fetch "$URL" "$FILE" || die "download failed: $URL"
+fi
+verify_file || die "checksum mismatch -- nothing was installed"
+say "Checksum verified"
+if [ "$CHECK_ONLY" = 1 ]; then
+	say "Check complete ($PM, $TAG); no packages or settings changed."
+	exit 0
+fi
 
 missing=
 for d in $DEPS; do installed "$d" || missing="$missing $d"; done
@@ -190,18 +237,7 @@ if [ -n "$missing" ]; then
 	esac
 fi
 
-say "Downloading ${URL##*/} ($TAG)"
-if [ -z "$API_URL" ] || ! fetch "$API_URL" "$FILE" application/octet-stream; then
-	fetch "$URL" "$FILE" || die "download failed: $URL"
-fi
-want=
-[ -z "$SHA_FILE" ] || want="$(json "$SHA_FILE" "@.files[@.name='${URL##*/}'].sha256" || true)"
-[ -n "$want" ] || want="$API_SHA"
-if [ -n "$want" ]; then
-	[ "$(sha256sum "$FILE" | cut -d' ' -f1)" = "$want" ] || die "checksum mismatch -- nothing was installed"
-	say "Checksum verified"
-fi
-
+previous_theme="$(uci -q get luci.main.mediaurlbase || true)"
 say "Installing with $PM"
 case "$PM" in
 	apk) apk add --allow-untrusted "$FILE" ;;
@@ -214,10 +250,14 @@ if [ "$ACTIVATE" = 1 ]; then
 		set luci.main.mediaurlbase=$MEDIA
 		commit luci
 	EOF
+elif [ -n "$previous_theme" ] && [ -d "/www$previous_theme" ]; then
+	uci -q set luci.main.mediaurlbase="$previous_theme"
+	uci -q commit luci
 fi
+[ ! -x /usr/libexec/outline/root-page ] || /usr/libexec/outline/root-page
 clear_luci_cache
 /etc/init.d/rpcd reload >/dev/null 2>&1 || true
 
-ADDR="$(uci -q get network.lan.ipaddr | cut -d/ -f1)"
+ADDR="$(uci -q get network.lan.ipaddr 2>/dev/null | cut -d/ -f1 || true)"
 say "Outline $TAG is installed$([ "$ACTIVATE" = 1 ] && echo " and active")."
 say "Open http://${ADDR:-<router>}/cgi-bin/luci -- settings: System › System › Language and Style."

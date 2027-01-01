@@ -63,6 +63,8 @@ r="$(uci -q get outline.updates.theme_repo)"
 [ -n "$r" ] && [ "$r" != tickcount/luci-theme-outline ] && uci -q set outline.updates.repo="$r"
 uci -q delete outline.updates.theme_repo
 uci -q delete outline.updates.app_repo
+repo="$(uci -q get outline.updates.repo || true)"
+case "$repo" in ""|tickcount/luci-theme-outline) uci -q set outline.updates.repo=Kook-9527/luci-theme-outline ;; esac
 uci -q commit outline
 
 exit 0

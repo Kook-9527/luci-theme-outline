@@ -1,4 +1,4 @@
-> **Kook fork (based on Outline 1.5.1).** [Original project and author](https://github.com/tickcount/luci-theme-outline). Adds iStoreOS layout fixes, Simplified Chinese translations and iOS home-screen icons. Source snapshot only until a fork release is published. See [changes](KOOK-CHANGES.md).
+> **Kook v1.5.2 (based on Outline 1.5.1).** [Original project and author](https://github.com/tickcount/luci-theme-outline). Adds iStoreOS layout fixes, Simplified Chinese translations and iOS home-screen icons. See [中文修改说明与安装方式](KOOK-CHANGES.md) and [release packages](https://github.com/Kook-9527/luci-theme-outline/releases).
 
 <div align="center">
 

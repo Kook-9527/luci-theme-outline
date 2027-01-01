@@ -25,6 +25,12 @@ if [ -n "$PREV" ] && ! git rev-parse -q --verify "$PREV^{commit}" >/dev/null; th
 fi
 RANGE="$TAG"
 [ -n "$PREV" ] && RANGE="$PREV..$TAG"
+# The first Kook fork release starts from the audited 1.5.1 upstream snapshot;
+# use the fork change notes instead of re-listing the entire upstream history.
+if [ "$REPO" = Kook-9527/luci-theme-outline ] && [ "$TAG" = v1.5.2 ]; then
+	cat KOOK-CHANGES.md
+	exit 0
+fi
 # git log runs alone first: a failure must stop the script, not vanish into the pipe.
 git log --no-merges --format='%s' "$RANGE" >/dev/null
 

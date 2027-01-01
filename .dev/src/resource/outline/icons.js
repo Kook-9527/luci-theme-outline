@@ -7,10 +7,9 @@
  * PNG frames), the 180 px Apple touch icon and the 192/512 px web-app icons.
  *
  * The router has no image tools, so the browser renders the sizes on a
- * canvas. A picture with transparent corners gets a white tile and a margin
- * where the platform would otherwise fill or crop it: iOS paints transparent
- * home-screen icons black, and Android masks "maskable" icons to the inner
- * 80 %. A full-bleed picture (opaque corners) is used as it is.
+ * canvas. The Apple touch icon preserves source transparency for iOS appearance
+ * adaptation; Android maskable web-app icons retain a white tile and margin
+ * where needed. A full-bleed picture (opaque corners) is used as it is.
  */
 
 function loadImage(url) {
@@ -130,8 +129,8 @@ function generate(url) {
           ]),
         )
         .then((b) => file(b, "favicon.ico")),
-      png(draw(img, 180, Object.assign({ pad: bleed ? 0 : 0.12 }, tile))).then(
-        (b) => file(b, "apple-touch-icon.png"),
+      png(draw(img, 180, { pad: bleed ? 0 : 0.12 })).then((b) =>
+        file(b, "apple-touch-icon.png"),
       ),
       png(draw(img, 192, Object.assign({ pad: bleed ? 0 : 0.1 }, tile))).then(
         (b) => file(b, "app-192.png"),

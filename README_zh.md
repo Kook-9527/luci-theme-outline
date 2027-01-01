@@ -1,4 +1,4 @@
-> **Kook 修改版（基于 Outline 1.5.1）**：[原作者仓库](https://github.com/tickcount/luci-theme-outline)。增加 iStoreOS 排版兼容、简体中文汉化和 iOS 主屏幕图标修复。尚未发布安装包时，请不要运行安装命令。[修改记录](KOOK-CHANGES.md)。
+> **Kook v1.5.2 修改版（基于 Outline 1.5.1）**：[原作者仓库](https://github.com/tickcount/luci-theme-outline)。增加 iStoreOS 排版兼容、简体中文汉化和 iOS 主屏幕图标修复。[下载 IPK/APK 安装包](https://github.com/Kook-9527/luci-theme-outline/releases)。[修改记录](KOOK-CHANGES.md)。
 
 <div align="center">
 

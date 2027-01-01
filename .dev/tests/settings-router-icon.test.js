@@ -355,6 +355,8 @@ test("Bundled stock PWA icons have the advertised square PNG sizes", () => {
     assert.equal(b.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
     assert.equal(b.readUInt32BE(16), size);
     assert.equal(b.readUInt32BE(20), size);
+    if (size === 180)
+      assert.equal(b[25], 6, "Apple touch PNG retains its alpha channel");
   }
   const manifest = JSON.parse(readFileSync(join(imageDir, "site.webmanifest")));
   assert.equal(manifest.start_url, "/cgi-bin/luci/");
@@ -365,4 +367,42 @@ test("Bundled stock PWA icons have the advertised square PNG sizes", () => {
     "utf8",
   );
   assert.match(header, /apple_touch.*apple-touch-icon\.png/);
+});
+
+test("Apple touch generator keeps transparency while PWA tiles remain maskable", async () => {
+  const canvases = [];
+  globalThis.Image = class {
+    naturalWidth = 100;
+    naturalHeight = 100;
+    set src(v) {
+      queueMicrotask(() => this.onload());
+    }
+  };
+  globalThis.document = {
+    createElement(tag) {
+      assert.equal(tag, "canvas");
+      const c = { fills: 0, width: 0, height: 0 };
+      const ctx = {
+        fillRect() {
+          c.fills++;
+        },
+        drawImage() {},
+        getImageData() {
+          return { data: new Uint8Array(64 * 64 * 4) };
+        },
+      };
+      c.getContext = () => ctx;
+      c.toBlob = (cb) => {
+        canvases.push({ width: c.width, fills: c.fills });
+        cb(new Blob(["png"], { type: "image/png" }));
+      };
+      return c;
+    },
+  };
+  const icons = loadModule("outline/icons.js");
+  const files = await icons.generate("blob:transparent");
+  assert.ok(files.apple_touch);
+  assert.equal(canvases.find((c) => c.width === 180).fills, 0);
+  assert.equal(canvases.find((c) => c.width === 192).fills, 1);
+  assert.equal(canvases.find((c) => c.width === 512).fills, 1);
 });

@@ -1,16 +1,31 @@
 # Outline · Kook 修改版
 
-基于 [tickcount/luci-theme-outline](https://github.com/tickcount/luci-theme-outline) 的 v1.5.1，遵循 Apache-2.0，保留原作者、许可证及原有功能。
+**v1.5.2（2027-01-01）**，基于 [tickcount/luci-theme-outline](https://github.com/tickcount/luci-theme-outline) 的 v1.5.1，遵循 Apache-2.0，保留原作者、许可证及原有功能。
 
-## 同步的修改
+## 修改说明
 
-- iStoreOS：主题顶栏样式限定在自身 header，避免与 QuickStart 卡片冲突；移动端选项卡自动换行，并修复首页 PC/手机顶部留白和型号区域排版。
-- 简体中文：独立 LuCI LMO 翻译目录，补齐 152 项原版缺失文案；登录页及跳转状态也随语言显示。源文件 .dev/i18n/outline.zh-cn.po，编译后的目录位于 root/usr/lib/lua/luci/i18n/outline.zh-cn.lmo。更新 PO 后，可用 OpenWrt SDK 的 po2lmo 重新生成。
-- iOS：出厂图标包含 180×180 Apple touch PNG、192×192/512×512 PWA PNG 和 ICO。修改配色时仍保留 SVG favicon，并生成所有尺寸；旧的只含 SVG 的自定义图标在下次保存时补齐。使用标准 LuCI 图标槽和 manifest。
-- 源码安装器及内置更新器默认指向本 Fork；保留原作者链接。当前源码同步尚不代表已发布自有安装包。
+- **iStoreOS 排版兼容**：修复手机、PC 顶栏与 QuickStart 卡片冲突、首页顶部留白、型号区域排版；手机端选项卡自动换行。
+- **完整简体中文化**：独立 LuCI 翻译目录，补齐 152 项主题设置、更新、外观和登录提示；保留原语言与品牌名称。
+- **iPhone 主屏幕图标**：保留 SVG favicon，生成 Apple touch 180×180、PWA 192×192/512×512 和 ICO；Apple touch PNG 使用透明底，实机验证可随 iOS 主屏幕外观适配。已有白底自定义图标在下次保存品牌设置时重新生成。
+- **安装与升级**：安装脚本和更新器默认指向 Kook 仓库；保留已设置的其他自定义更新源，新增只读校验模式，包下载后校验 SHA-256，保持原有设置。
 
-## 验证
+## 安装地址
 
-使用上游开发流程 cd .dev && pnpm install --frozen-lockfile && pnpm build && pnpm test。本地兼容样式保持加载预算，实际主软路由验证了中文翻译接口及登录页、180/192/512 PNG 和 manifest 的公网访问，未改动路由网络配置。iPhone 主屏幕预览需实际设备确认。
+SSH 登录 OpenWrt / ImmortalWrt / iStoreOS 后执行：
 
-仓库只包含主题源码、通用图片和译文，不包含任何路由器配置、账户、私钥、用户上传的个性化图标或业务数据。
+```sh
+wget -qO- https://raw.githubusercontent.com/Kook-9527/luci-theme-outline/master/install.sh | sh
+```
+
+- [IPK / APK 安装包及校验文件](https://github.com/Kook-9527/luci-theme-outline/releases/latest)
+- 支持 opkg（OpenWrt 24.10 及此前）和 apk（25.12 及以后）；安装器自动选择包格式。
+- 只检查下载及 SHA-256，不修改配置或安装：在命令最后改为 sh -s -- --check。
+- 指定版本：sh -s -- --version v1.5.2。
+- 安装但保留现有主题：sh -s -- --no-activate。
+- 卸载：sh -s -- --uninstall；--purge 会同时删除该主题的设置和上传图片。
+
+## 验证与源码
+
+使用上游开发流程 cd .dev && pnpm install --frozen-lockfile && pnpm build && pnpm test。主软路由已实际验证中文翻译接口、登录页以及图标的公网访问；透明底图标由 iPhone 实机确认。译文源文件位于 .dev/i18n/outline.zh-cn.po，可使用 OpenWrt SDK 的 po2lmo 重新生成目录。
+
+仓库只包含主题源码、通用图片和译文，不包含任何路由器配置、账号、私钥、用户上传的个性化图标或业务数据。

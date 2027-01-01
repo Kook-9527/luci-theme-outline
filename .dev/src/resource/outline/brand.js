@@ -473,6 +473,7 @@ Brand.prototype = {
     const b = uci.get("outline", "branding") || {};
     if (
       this.iconKey(this.state) == this.iconKey(this.saved) &&
+      b.icon_format === "2" &&
       slots.every((s) => this.has(b[s]))
     ) {
       const keep = {};
@@ -551,6 +552,7 @@ Brand.prototype = {
         };
         put("backdrop", this.backdropUrl() ? this.state.backdrop : "");
         ICON_SLOTS.forEach((s) => put(s, files ? files[s] : ""));
+        put("icon_format", files ? "2" : "");
         /* Options earlier builds wrote and nothing reads any more. */
         put("app_name", "");
         put("manifest", "");

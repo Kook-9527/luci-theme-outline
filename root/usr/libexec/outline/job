@@ -228,17 +228,27 @@ do_update() {
 
 	# Only ever install what a release of the configured repository serves.
 	case "$REL_URL" in
-		"https://github.com/$REL_REPO/releases/download/"*) ;;
+		"https://github.com/$REL_REPO/releases/download/$REL_TAG/"*) ;;
 		*) fail bad_url ;;
 	esac
+	case "${REL_URL##*/}" in ""|*[!A-Za-z0-9._-]*) fail bad_url ;; esac
+	printf '%s' "$REL_TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$' || fail bad_url
+	[ "$REL_URL" = "https://github.com/$REL_REPO/releases/download/$REL_TAG/${REL_URL##*/}" ] || fail bad_url
 
 	status running download
 	file="$RUN/${REL_URL##*/}"
 	rm -f "$RUN"/*.ipk "$RUN"/*.apk
 	asset_api
+	if [ -z "$REL_SHA256" ] && fetch "https://github.com/$REL_REPO/releases/download/$REL_TAG/sha256sums.txt" "$RUN/resolve.sums"; then
+		REL_SHA256="$(awk -v name="${REL_URL##*/}" '$2==name || $2=="*"name {print $1; exit}' "$RUN/resolve.sums")"
+	fi
+	printf '%s' "$REL_SHA256" | grep -Eq '^[0-9a-f]{64}$' || fail checksum
 	if [ -n "$REL_API_URL" ]; then
 		log "downloading $REL_API_URL"
-		fetch "$REL_API_URL" "$file" application/octet-stream || REL_API_URL=''
+		if ! fetch "$REL_API_URL" "$file" application/octet-stream ||
+		   [ "$(sha256sum "$file" | cut -d' ' -f1)" != "$REL_SHA256" ]; then
+			REL_API_URL=''
+		fi
 	fi
 	if [ -z "$REL_API_URL" ]; then
 		log "downloading $REL_URL"
