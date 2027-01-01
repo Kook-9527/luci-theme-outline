@@ -1,6 +1,6 @@
 # Outline · Kook 修改版
 
-**v1.5.2（2027-01-01）**，基于 [tickcount/luci-theme-outline](https://github.com/tickcount/luci-theme-outline) 的 v1.5.1，遵循 Apache-2.0，保留原作者、许可证及原有功能。
+**v1.5.1 自用修改版（2027-01-01）**，基于 [tickcount/luci-theme-outline](https://github.com/tickcount/luci-theme-outline) 的 v1.5.1，遵循 Apache-2.0，保留原作者、许可证及原有功能。
 
 ## 修改说明
 
@@ -20,7 +20,7 @@ wget -qO- https://raw.githubusercontent.com/Kook-9527/luci-theme-outline/master/
 - [IPK / APK 安装包及校验文件](https://github.com/Kook-9527/luci-theme-outline/releases/latest)
 - 支持 opkg（OpenWrt 24.10 及此前）和 apk（25.12 及以后）；安装器自动选择包格式。
 - 只检查下载及 SHA-256，不修改配置或安装：在命令最后改为 sh -s -- --check。
-- 指定版本：sh -s -- --version v1.5.2。
+- 指定版本：sh -s -- --version v1.5.1。
 - 安装但保留现有主题：sh -s -- --no-activate。
 - 卸载：sh -s -- --uninstall；--purge 会同时删除该主题的设置和上传图片。
 

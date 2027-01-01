@@ -1,4 +1,4 @@
-> **Kook v1.5.2 (Outline 1.5.1)** — [upstream](https://github.com/tickcount/luci-theme-outline). See [changes](KOOK-CHANGES.md).
+> **Outline v1.5.1 · 自用修改版** — [upstream](https://github.com/tickcount/luci-theme-outline). See [changes](KOOK-CHANGES.md).
 
 <div align="center">
 

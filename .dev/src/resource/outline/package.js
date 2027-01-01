@@ -338,7 +338,7 @@ const Page = {
     const card = w.card([
       w.row({
         label: theme.version
-          ? _("Outline %s").format(short(theme.version))
+          ? _("Outline %s").format(short(theme.version)) + " 自用修改版"
           : _("Outline"),
         description: [status, checked].filter(Boolean).join(" · "),
         control: newer

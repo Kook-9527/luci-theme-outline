@@ -27,7 +27,7 @@ RANGE="$TAG"
 [ -n "$PREV" ] && RANGE="$PREV..$TAG"
 # The first Kook fork release starts from the audited 1.5.1 upstream snapshot;
 # use the fork change notes instead of re-listing the entire upstream history.
-if [ "$REPO" = Kook-9527/luci-theme-outline ] && [ "$TAG" = v1.5.2 ]; then
+if [ "$REPO" = Kook-9527/luci-theme-outline ] && [ "$TAG" = v1.5.1 ]; then
 	cat KOOK-CHANGES.md
 	exit 0
 fi
