@@ -1,14 +1,19 @@
 # Outline · Kook 修改版
 
-**v1.5.1 自用修改版（2027-01-01）**，基于 [tickcount/luci-theme-outline](https://github.com/tickcount/luci-theme-outline) 的 v1.5.1，遵循 Apache-2.0，保留原作者、许可证及原有功能。
+**v1.5.1 自用修改版（2027-01-02）**，基于 [tickcount/luci-theme-outline](https://github.com/tickcount/luci-theme-outline) 的 v1.5.1，遵循 Apache-2.0，保留原作者、许可证及原有功能。
 
 ## 修改说明
+
+- **独立仪表盘**：移植 LxinWrt v1.0.0（52Lxcloud，Apache-2.0）的实时流量、CPU、内存、网络拓扑、物理网口及在线终端；使用 Outline 颜色和独立页面样式，离开页面停止轮询，QuickStart 保留，物理网口按钮恢复原始高度和完整标签。
+- **Nikki 移动端**：状态区域的重载、重启、更新面板及打开面板四个按钮改为两列，桌面不变，运行状态与按钮之间增加适当留白。页面补丁按实际文件修改时间更新缓存；仪表盘与 Nikki 局部兼容样式常驻主题外壳，避免切页时短暂露出无样式内容。
 
 - **iStoreOS 排版兼容**：修复手机、PC 顶栏与 QuickStart 卡片冲突、首页顶部留白、型号区域排版；手机端选项卡自动换行。
 - **完整简体中文化**：独立 LuCI 翻译目录，补齐 152 项主题设置、更新、外观和登录提示；保留原语言与品牌名称。
 - **暗黑模式图标**：QuickStart 的设备管理、IP 显示/隐藏和其他固定深色单色 SVG 自动适配暗色前景；保留彩色状态、插图及日间模式（主软路由实机确认）。
 - **iPhone 主屏幕图标**：保留 SVG favicon，生成 Apple touch 180×180、PWA 192×192/512×512 和 ICO；Apple touch PNG 使用透明底，实机验证可随 iOS 主屏幕外观适配。已有白底自定义图标在下次保存品牌设置时重新生成。
 - **安装与升级**：安装脚本和更新器默认指向 Kook 仓库；保留已设置的其他自定义更新源，新增只读校验模式，包下载后校验 SHA-256，保持原有设置。
+
+原仪表盘作者及许可证信息：[LxinWrt v1.0.0](https://github.com/52Lxcloud/luci-theme-lxinwrt/tree/v1.0.0)，安装包内附 Apache-2.0 许可证及移植说明。
 
 ## 安装地址
 

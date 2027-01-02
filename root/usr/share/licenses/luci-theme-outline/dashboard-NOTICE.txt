@@ -1,0 +1,10 @@
+Outline dashboard integration by Kook-9527.
+Ported from luci-theme-lxinwrt v1.0.0
+Copyright (C) 2026 52Lxcloud / LxinWrt
+https://github.com/52Lxcloud/luci-theme-lxinwrt/tree/v1.0.0
+
+Licensed under the Apache License, Version 2.0 (see LxinWrt-LICENSE).
+Modified dashboard, DOM/icon helpers and relevant styling for Outline:
+read-only standalone route, palette integration, polling lifecycle, persistent
+styles to prevent unstyled transitions, and mobile physical port dimensions.
+The separate Nikki mobile layout adaptation is by Kook-9527.

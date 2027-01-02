@@ -13,6 +13,7 @@
     (admin/network/firewall) or opkg (admin/system/opkg) never hit this map
     and were removed as dead entries. */
 const ICON_MAP = {
+  "outline-dashboard": "layout-dashboard",
   status: "activity",
   system: "settings",
   network: "network",

@@ -214,6 +214,10 @@ export default defineConfig(({ mode, command }) => {
         input: {
           main: resolve(CURRENT_DIR, "src/media/main.css"),
           login: resolve(CURRENT_DIR, "src/media/login.css"),
+          "dashboard-compat": resolve(
+            CURRENT_DIR,
+            "src/media/dashboard-compat.css",
+          ),
           // On-demand third-party patches: one entry per page, output to
           // outline/patches/<page>.css (the `patches/` key prefix lands them there
           // via assetFileNames below). header.ut links the matching one per page.

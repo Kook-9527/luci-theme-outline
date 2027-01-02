@@ -43,6 +43,13 @@
 		sort(patch_scripts);
 		sort(patch_all);
 	}
+	// Cache key shared by full page loads and Outline same-document routing.
+	const compat_v = stat(`/www${media}/dashboard-compat.css`)?.mtime ?? 0;
+	let asset_v = max(css_v, compat_v);
+	for (let f in patch_all) {
+		const m = stat(`/www${media}/patches/${f}`)?.mtime ?? 0;
+		if (m > asset_v) asset_v = m;
+	}
 
 	// Appearance settings (System › System › Language and Style). Absent config = stock look.
 	// The app derives the colours in the browser and stores the result as
@@ -215,12 +222,13 @@
 		<style id="outline-appearance" data-luci-shell>{{ appearance_css }}</style>
 		{% else %}
 		<link rel="stylesheet" href="{{ media }}/main.css?v={{ css_v }}" data-luci-shell>
+		{% if (compat_v): %}<link rel="stylesheet" href="{{ media }}/dashboard-compat.css?v={{ compat_v }}" data-luci-shell>{% endif %}
 		<style id="outline-appearance" data-luci-shell>{{ appearance_css }}</style>
 		{% for (let patch in patch_files): %}
-		<link rel="stylesheet" href="{{ media }}/patches/{{ patch }}.css" data-luci-patch="{{ patch }}">
+		<link rel="stylesheet" href="{{ media }}/patches/{{ patch }}.css?v={{ asset_v }}" data-luci-patch="{{ patch }}">
 		{% endfor %}
 		{% for (let patch in patch_scripts): %}
-		<script defer src="{{ media }}/patches/{{ patch }}.js" data-luci-patch="{{ patch }}"></script>
+		<script defer src="{{ media }}/patches/{{ patch }}.js?v={{ asset_v }}" data-luci-patch="{{ patch }}"></script>
 		{% endfor %}
 		{% endif %}
 		<link rel="icon" href="{{ favicon_url }}"{% if (favicon_type): %} type="{{ favicon_type }}"{% endif %}>
@@ -237,7 +245,7 @@
 		<script src="{{ resource }}/cbi.js"></script>
 	</head>
 
-	<body class="lang_{{ dispatcher.lang }}" data-page="{{ entityencode(page, true) }}" data-asset-version="{# PKG_VERSION #}"{% if (length(patch_all)): %} data-patches="{{ entityencode(join(' ', patch_all), true) }}"{% endif %}>
+	<body class="lang_{{ dispatcher.lang }}" data-page="{{ entityencode(page, true) }}" data-asset-version="{{ asset_v }}"{% if (length(patch_all)): %} data-patches="{{ entityencode(join(' ', patch_all), true) }}"{% endif %}>
 		{#- Appearance › Backdrop (hidden unless html[data-backdrop]); the
 		    Appearance page fills it while it previews; the login page and the
 		    site root draw it too. -#}

@@ -3,12 +3,13 @@
 // here; the machinery is generic.
 export default {
   name: "outline", // media dir (/luci-static/outline) + ucode theme dir
-  css: ["main", "login"], // src/media/<e>.css → /luci-static/outline/<e>.css
+  css: ["main", "login", "dashboard-compat"], // src/media/<e>.css → /luci-static/outline/<e>.css
   // served at /luci-static/resources/<m>.js in dev: the shell's modules and
   // the theme's settings (embedded in System › Language and Style) with
   // their helpers
   resources: [
     "menu-outline",
+    "view/outline/dashboard",
     "sidebar-outline",
     "outline/appearance",
     "outline/package",
